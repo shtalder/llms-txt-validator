@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llms-txt-validator"
+version = "0.1.0"
+description = "Zero-dependency byte-level validator for /llms.txt (UTF-8/cp1251, BOM, SPA 200 HTML fallback, Markdown structure, regional subdomain city mismatch)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Promo-Star Engineering", email = "dev@promo-star.ru"}
+]
+keywords = ["llms-txt", "geo", "seo", "ai-search", "validator", "markdown", "utf-8", "cp1251"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://promo-star.ru/research/"
+Documentation = "https://promo-star.ru/research/"
+Repository = "https://github.com/shtalder/llms-txt-validator"
+Issues = "https://github.com/shtalder/llms-txt-validator/issues"
+
+[project.scripts]
+llms-txt-validator = "llms_txt_validator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llms_txt_validator*"]

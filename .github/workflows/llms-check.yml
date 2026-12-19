@@ -1,0 +1,48 @@
+name: Validate llms.txt
+
+on:
+  push:
+    paths:
+      - "**/llms.txt"
+      - ".github/workflows/llms-check.yml"
+  pull_request:
+    paths:
+      - "**/llms.txt"
+  workflow_dispatch:
+    inputs:
+      live_url:
+        description: "Optional live /llms.txt URL to validate"
+        required: false
+        default: ""
+
+jobs:
+  llms-txt-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install llms-txt-validator
+        run: pip install .
+
+      - name: Run package self-tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate local llms.txt (if present)
+        run: |
+          if [ -f "llms.txt" ]; then
+            llms-txt-validator --file llms.txt --strict --json
+          elif [ -f "public/llms.txt" ]; then
+            llms-txt-validator --file public/llms.txt --strict --json
+          else
+            echo "No local llms.txt found; skipping local file check."
+          fi
+
+      - name: Validate live URL (optional dispatch input)
+        if: ${{ github.event.inputs.live_url != '' }}
+        run: llms-txt-validator --url "${{ github.event.inputs.live_url }}" --json
