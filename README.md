@@ -2,7 +2,7 @@
 
 Zero-dependency Python 3.10+ (stdlib only) byte-level validator for `/llms.txt` files and live HTTP endpoints.
 
-Built by [Promo-Star Engineering](https://promo-star.ru/research/) after auditing **2882 unique commercial domains** (3104 reachable pages) across 7 industries and 8 Russian cities.
+Built by [Promo-Star Engineering](https://promo-star.ru/research/) after auditing **2882 unique commercial domains** (3104 reachable pages) across 7 industries and 20 Russian cities.
 
 ## Why byte-level validation matters
 
